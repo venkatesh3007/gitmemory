@@ -1,0 +1,10 @@
+{
+  "id": "reddit_programming",
+  "platform": "reddit",
+  "subreddit": "programming",
+  "title": "I built GitMemory — git-native memory for AI coding agents",
+  "body": "After getting frustrated with Claude Code forgetting everything between sessions, I built GitMemory — a CLI that gives AI agents persistent, structured memory.\n\n**The Problem:** Every time I restart Claude Code or Cursor, it forgets the project context, past decisions, and what we were working on. MEMORY.md files are flat and unstructured.\n\n**The Solution:** GitMemory creates a .memory/ directory in your git repo with:\n- **Projects** with status, blockers, next steps\n- **People** and team contacts  \n- **Timeline** auto-synced from git commits\n- **Architecture decisions** in ADR format\n- **Full-text search** across all memory\n\nIt's git-native (memory travels with your code), human-readable (all markdown/JSON), and works with any AI agent.\n\nGitHub: https://github.com/venkatesh3007/OpenMemory",
+  "status": "draft",
+  "best_time": "Tuesday 9AM EST",
+  "generated_at": "2026-03-15T09:51:30.654Z"
+}

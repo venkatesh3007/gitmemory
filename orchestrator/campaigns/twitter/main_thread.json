@@ -1,0 +1,16 @@
+{
+  "id": "twitter_main",
+  "platform": "twitter",
+  "thread": [
+    "🧠 Just solved the biggest pain with AI coding agents: they forget EVERYTHING between sessions",
+    "You know this frustration:\\n• Explain your project to Claude\\n• Agent gets it, starts building\\n• Restart session\\n• 'What project? What architecture?' 😅",
+    "So I built GitMemory — git-native persistent memory for AI agents\\n\\n💾 Creates structured .memory/ directories\\n📝 Human-readable markdown files\\n🔍 Full-text search across context\\n⚡ Works with Claude, Cursor, Codex",
+    "How it works:\\n\\n```bash\\nnpx gitmemory init\\ngitmemory record project 'My App'\\ngitmemory context set 'My App'\\n```\\n\\nNow Claude can check `gitmemory search 'auth'` to find past decisions and maintain context across ALL sessions",
+    "The .memory/ structure:\\n• projects/ — status, blockers, decisions\\n• people/ — team contacts\\n• timeline/ — auto-synced from git\\n• decisions/ — ADR format\\n• Full git version control",
+    "Best part: it's git-native. Memory travels WITH your code. No database. No cloud. Just conventions any AI agent can understand.\\n\\nMIT licensed, zero config needed.",
+    "Try it: npx gitmemory init\\nGitHub: github.com/venkatesh3007/OpenMemory\\n\\nWho else is tackling AI agent memory? What solutions are you using? 🤔"
+  ],
+  "status": "draft",
+  "best_time": "Thursday 10AM EST",
+  "generated_at": "2026-03-15T09:51:30.656Z"
+}

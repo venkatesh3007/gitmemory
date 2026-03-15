@@ -1,0 +1,10 @@
+{
+  "id": "hn_show",
+  "platform": "hackernews",
+  "title": "Show HN: GitMemory – Git-native memory for AI coding agents",
+  "url": "https://github.com/venkatesh3007/OpenMemory",
+  "body": "GitMemory solves persistent memory for AI coding agents like Claude Code, Cursor, and Codex.\n\nThe problem: AI agents forget everything between sessions. You explain your project, the agent starts helping, then you restart and it has no memory of what you were building.\n\nGitMemory creates a `.memory/` directory in your git repo with structured, human-readable files:\n\n- **Projects** with status, decisions, blockers\n- **People** and team contacts\n- **Timeline** auto-synced from git commits  \n- **Architecture decisions** in ADR format\n- **Full-text search** across all memory\n\nIt's git-native (memory is version controlled), agent-agnostic (works with any AI), and human-readable (all markdown/JSON).\n\nQuick example:\n`npx gitmemory init` → creates the structure\n`gitmemory record project \"My App\"` → documents project\n`gitmemory context set \"My App\"` → sets active context\n\nNow Claude can check `gitmemory search \"authentication\"` to find past work, read current project status, and maintain context across all sessions.\n\nBuilt this after getting frustrated with constant context switching. The key insight was making memory git-native — it travels with your code and can be version controlled like any other project artifact.\n\nMIT licensed, zero dependencies except commander for CLI parsing.",
+  "status": "draft",
+  "best_time": "Tuesday 7AM PST",
+  "generated_at": "2026-03-15T09:51:30.656Z"
+}

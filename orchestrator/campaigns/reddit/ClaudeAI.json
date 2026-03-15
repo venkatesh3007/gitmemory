@@ -1,0 +1,10 @@
+{
+  "id": "reddit_claudeai",
+  "platform": "reddit",
+  "subreddit": "ClaudeAI",
+  "title": "I made a tool that gives Claude Code persistent memory across sessions",
+  "body": "Fellow Claude users! Built something that might help with the \"Claude forgets everything\" problem.\n\n**The frustration:** You spend 30 minutes explaining your project architecture to Claude Code, it gets it, starts building, then you restart and... \"What project? What were we building?\" 😅\n\n**GitMemory** creates structured memory for AI agents:\n\n```bash\ngitmemory init                    # Creates .memory/ directory\ngitmemory record project \"My App\" # Documents your project\ngitmemory context set \"My App\"    # Sets active context\n```\n\nNow Claude can:\n- Check `gitmemory search \"database\"` to find past decisions\n- Read project status and current blockers\n- Maintain context across ALL sessions\n\n**How it works:**\n1. Claude reads `.memory/context.json` to see what we're working on\n2. Claude checks `.memory/projects/my-app.md` for current status\n3. When making architecture decisions, Claude runs `gitmemory record decision \"Use PostgreSQL\"`\n4. All memory is saved and version-controlled with your code\n\n**Example .memory/ structure:**\n- `projects/` → one file per project with status, decisions, blockers\n- `people/` → team contacts and stakeholders\n- `timeline/` → daily progress, auto-synced from git\n- `decisions/` → architecture decision records\n\nIt's all human-readable markdown files that live in your git repo. No database, no cloud — just conventions that Claude can understand.\n\nRepository: https://github.com/venkatesh3007/OpenMemory\n\nAnyone else tackling the AI memory problem? What solutions have you tried?",
+  "status": "draft",
+  "best_time": "Monday 11AM EST",
+  "generated_at": "2026-03-15T09:51:30.655Z"
+}

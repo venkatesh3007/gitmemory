@@ -1,0 +1,122 @@
+{
+  "product": "OpenMemory",
+  "repo": "venkatesh3007/OpenMemory",
+  "landing_url": "https://gitmemory.netlify.app",
+  "npm_package": "gitmemory",
+  "phase": "launch",
+  "development": {
+    "current_version": "0.1.0",
+    "npm_published": false,
+    "open_issues": [],
+    "open_prs": [],
+    "last_release": null,
+    "feature_backlog": [],
+    "bugs": []
+  },
+  "distribution": {
+    "channels": {
+      "reddit": {
+        "enabled": true,
+        "subreddits": [
+          "ClaudeAI",
+          "cursor",
+          "programming",
+          "opensource",
+          "ChatGPTCoding",
+          "artificial",
+          "LocalLLaMA"
+        ],
+        "posts_generated": 7,
+        "posts_sent_for_approval": 0,
+        "posts_approved": 0,
+        "posts_published": 0,
+        "last_post": null
+      },
+      "twitter": {
+        "enabled": true,
+        "threads_generated": 0,
+        "threads_published": 0,
+        "last_thread": null
+      },
+      "hackernews": {
+        "enabled": true,
+        "submitted": false,
+        "submission_url": null,
+        "points": 0
+      },
+      "producthunt": {
+        "enabled": true,
+        "launched": false,
+        "launch_date": null,
+        "upvotes": 0
+      },
+      "devto": {
+        "enabled": true,
+        "article_published": false,
+        "article_url": null
+      },
+      "linkedin": {
+        "enabled": true,
+        "posts_published": 0,
+        "last_post": null
+      },
+      "indiehackers": {
+        "enabled": true,
+        "posted": false,
+        "post_url": null
+      },
+      "github_outreach": {
+        "enabled": true,
+        "awesome_list_prs": [],
+        "discussions_posted": []
+      }
+    }
+  },
+  "metrics": {
+    "github_stars": 1,
+    "github_forks": 0,
+    "github_clones_today": 0,
+    "npm_downloads_weekly": 0,
+    "landing_visitors_today": 0,
+    "total_campaign_engagement": 0,
+    "last_measured": "2026-03-15T09:51:29.867Z",
+    "github_watchers": 1,
+    "github_open_issues": 0,
+    "github_clones_week": 0,
+    "campaigns_total": 9,
+    "campaigns_posted": 0
+  },
+  "pending_approvals": [],
+  "history": [
+    {
+      "timestamp": "2026-03-15T09:36:00.000Z",
+      "action": "orchestrator_v2_initialized",
+      "details": "OpenMemory Full Autonomous System started"
+    },
+    {
+      "timestamp": "2026-03-15T09:51:30.657Z",
+      "action": "content_generated",
+      "details": {
+        "success": true,
+        "message": "Generated 14 pieces of content across 8 channels",
+        "data": {
+          "generated": {
+            "reddit": 7,
+            "twitter": 1,
+            "hackernews": 1,
+            "producthunt": 1,
+            "devto": 1,
+            "linkedin": 1,
+            "indiehackers": 1,
+            "github_outreach": 1
+          },
+          "used_ai": false,
+          "total_pieces": 14
+        }
+      }
+    }
+  ],
+  "daily_actions_taken": 5,
+  "last_run": "2026-03-15T09:51:29.648Z",
+  "last_analysis": "2026-03-15T09:51:31.515Z"
+}

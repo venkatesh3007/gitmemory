@@ -1,0 +1,10 @@
+{
+  "id": "reddit_chatgptcoding",
+  "platform": "reddit",
+  "subreddit": "ChatGPTCoding",
+  "title": "GitMemory: Git-native memory for AI coding agents",
+  "body": "Built a tool that solves a major pain point with AI coding agents — they forget everything between sessions.\n\nGitMemory creates structured `.memory/` directories in your git repos that AI agents can read and write to maintain context.\n\nKey features:\n- Git-native (memory travels with code)\n- Human-readable (markdown + JSON)  \n- Works with any AI agent\n- Zero config, convention-based\n- MIT licensed\n\n```bash\nnpx gitmemory init\ngitmemory record project \"My Project\"\ngitmemory context set \"My Project\"\n```\n\nRepository: https://github.com/venkatesh3007/OpenMemory\n\nThoughts on AI agent memory solutions?",
+  "status": "draft",
+  "best_time": "Tuesday 10AM EST",
+  "generated_at": "2026-03-15T09:51:30.655Z"
+}

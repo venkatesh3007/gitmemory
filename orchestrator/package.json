@@ -1,0 +1,30 @@
+{
+  "name": "openmemory-orchestrator",
+  "version": "2.0.0",
+  "description": "Full autonomous product lifecycle management for OpenMemory",
+  "main": "run.js",
+  "scripts": {
+    "start": "node run.js",
+    "status": "node run.js status",
+    "day": "node run.js day",
+    "reset": "node run.js reset",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "automation",
+    "product-management",
+    "marketing",
+    "github",
+    "npm",
+    "autonomous"
+  ],
+  "author": "Aikaara Technologies",
+  "license": "MIT",
+  "private": true
+}

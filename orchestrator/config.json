@@ -1,0 +1,148 @@
+{
+  "launch_sequence": [
+    {
+      "day": 1,
+      "channels": ["hackernews", "reddit_programming", "twitter"],
+      "description": "Launch day - HN + Reddit r/programming + Twitter thread"
+    },
+    {
+      "day": 2,
+      "channels": ["reddit_claudeai", "reddit_cursor"],
+      "description": "AI coding agent focused posts"
+    },
+    {
+      "day": 3,
+      "channels": ["devto", "linkedin"],
+      "description": "Professional content and blog post"
+    },
+    {
+      "day": 4,
+      "channels": ["reddit_opensource", "reddit_localllama"],
+      "description": "Open source and local AI communities"
+    },
+    {
+      "day": 5,
+      "channels": ["indiehackers", "reddit_artificial"],
+      "description": "Indie hackers and AI research communities"
+    },
+    {
+      "day": 6,
+      "channels": ["twitter_followup", "reddit_chatgptcoding"],
+      "description": "Follow-up content and ChatGPT community"
+    },
+    {
+      "day": 7,
+      "channels": ["producthunt"],
+      "description": "Product Hunt launch"
+    }
+  ],
+  
+  "posting_schedule": {
+    "optimal_times": {
+      "reddit": {
+        "programming": "Tuesday 9AM EST",
+        "ClaudeAI": "Monday 11AM EST", 
+        "cursor": "Wednesday 10AM EST",
+        "opensource": "Thursday 8AM EST",
+        "ChatGPTCoding": "Friday 9AM EST",
+        "artificial": "Wednesday 2PM EST",
+        "LocalLLaMA": "Tuesday 3PM EST"
+      },
+      "twitter": "Thursday 10AM EST",
+      "hackernews": "Tuesday 7AM PST",
+      "producthunt": "Tuesday 12:01AM PST",
+      "devto": "Wednesday 9AM EST",
+      "linkedin": "Tuesday 9AM EST",
+      "indiehackers": "Monday 10AM EST"
+    },
+    "rate_limits": {
+      "reddit_max_per_day": 1,
+      "twitter_max_per_day": 1,
+      "telegram_max_per_day": 3,
+      "approval_requests_max_pending": 1
+    }
+  },
+  
+  "content_templates": {
+    "reddit": {
+      "programming": {
+        "tone": "technical, show-and-tell, focus on architecture",
+        "keywords": ["git-native", "CLI", "developer tools", "convention over configuration"]
+      },
+      "ClaudeAI": {
+        "tone": "community, problem-solving, Claude Code specific",
+        "keywords": ["Claude Code", "context switching", "persistent memory"]
+      },
+      "cursor": {
+        "tone": "tool-sharing, productivity focus",
+        "keywords": ["Cursor", "AI coding", "context management"]
+      },
+      "opensource": {
+        "tone": "collaborative, MIT license emphasis",
+        "keywords": ["MIT licensed", "contributions welcome", "open source"]
+      },
+      "ChatGPTCoding": {
+        "tone": "problem-solving, any AI agent",
+        "keywords": ["ChatGPT", "coding agents", "memory problem"]
+      },
+      "artificial": {
+        "tone": "research-oriented, AI agent architecture",
+        "keywords": ["AI agents", "memory systems", "architecture"]
+      },
+      "LocalLLaMA": {
+        "tone": "local-first, privacy-focused",
+        "keywords": ["local AI", "privacy", "no cloud dependency"]
+      }
+    },
+    "twitter": {
+      "tone": "engaging, thread format, problem → solution",
+      "max_tweets": 7,
+      "style": "conversational, emojis, clear progression"
+    },
+    "hackernews": {
+      "tone": "technical depth, community value",
+      "style": "straightforward, no hype, focus on implementation"
+    },
+    "devto": {
+      "tone": "educational, tutorial-style",
+      "length": "1000-1500 words",
+      "style": "code examples, step-by-step"
+    },
+    "linkedin": {
+      "tone": "professional, business value",
+      "style": "building in public, startup journey"
+    },
+    "indiehackers": {
+      "tone": "build-in-public, metrics sharing",
+      "style": "transparent, lessons learned"
+    }
+  },
+  
+  "metrics_thresholds": {
+    "alert_on": {
+      "github_stars": [10, 25, 50, 100, 250, 500, 1000],
+      "npm_downloads_weekly": [100, 500, 1000, 5000],
+      "hn_points": [50, 100, 200],
+      "reddit_upvotes": [25, 100, 500],
+      "first_issue": true,
+      "first_pr": true,
+      "first_fork": true
+    },
+    "success_criteria": {
+      "github_stars_week_1": 50,
+      "npm_downloads_week_1": 200,
+      "total_campaign_engagement": 1000
+    }
+  },
+  
+  "api_endpoints": {
+    "github": "https://api.github.com",
+    "npm": "https://api.npmjs.org",
+    "telegram": "https://api.telegram.org/bot8525076414:AAEE79bB8qtNFl2DFnFNrP-x5RXVURF6cu4"
+  },
+  
+  "telegram": {
+    "bot_token": "8525076414:AAEE79bB8qtNFl2DFnFNrP-x5RXVURF6cu4",
+    "chat_id": "7629582214"
+  }
+}
