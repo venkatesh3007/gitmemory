@@ -1,0 +1,6 @@
+{
+  "active_project": null,
+  "active_task": null,
+  "started_at": "{{timestamp}}",
+  "git_branch": "{{branch}}"
+}

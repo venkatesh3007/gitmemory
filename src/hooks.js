@@ -1,0 +1,199 @@
+const fs = require('fs');
+const path = require('path');
+const utils = require('./utils');
+
+/**
+ * Git hooks management for GitMemory
+ */
+
+async function install() {
+  utils.ensureInitialized();
+  
+  const gitRoot = utils.getGitRoot();
+  const hooksDir = path.join(gitRoot, '.git', 'hooks');
+  const memoryDir = utils.getMemoryDir();
+  const hooksConfigPath = path.join(memoryDir, 'hooks.json');
+  
+  if (!fs.existsSync(hooksDir)) {
+    throw new Error('Git hooks directory not found. Is this a valid git repository?');
+  }
+  
+  console.log('🪝 Installing GitMemory hooks...');
+  
+  // Load hooks configuration
+  const hooksConfig = utils.readJsonFile(hooksConfigPath, {
+    post_commit: {
+      enabled: true,
+      command: "gitmemory record event \"Committed: $(git log -1 --pretty=%s)\""
+    },
+    post_merge: {
+      enabled: true,
+      command: "gitmemory sync"
+    }
+  });
+  
+  let installedHooks = 0;
+  
+  // Install post-commit hook
+  if (hooksConfig.post_commit && hooksConfig.post_commit.enabled) {
+    const hookPath = path.join(hooksDir, 'post-commit');
+    const hookContent = createPostCommitHook(hooksConfig.post_commit.command);
+    
+    installHook(hookPath, hookContent, 'post-commit');
+    installedHooks++;
+  }
+  
+  // Install post-merge hook
+  if (hooksConfig.post_merge && hooksConfig.post_merge.enabled) {
+    const hookPath = path.join(hooksDir, 'post-merge');
+    const hookContent = createPostMergeHook(hooksConfig.post_merge.command);
+    
+    installHook(hookPath, hookContent, 'post-merge');
+    installedHooks++;
+  }
+  
+  // Update hooks configuration to enabled
+  hooksConfig.post_commit.enabled = true;
+  hooksConfig.post_merge.enabled = true;
+  utils.writeJsonFile(hooksConfigPath, hooksConfig);
+  
+  console.log(`✅ Installed ${installedHooks} hooks`);
+  console.log('\n🔄 Automatic memory updates enabled:');
+  console.log('   • Commits will be recorded in timeline');
+  console.log('   • Merges will sync git log to timeline');
+  console.log('\n💡 To disable: gitmemory hooks uninstall');
+}
+
+async function uninstall() {
+  utils.ensureInitialized();
+  
+  const gitRoot = utils.getGitRoot();
+  const hooksDir = path.join(gitRoot, '.git', 'hooks');
+  const memoryDir = utils.getMemoryDir();
+  const hooksConfigPath = path.join(memoryDir, 'hooks.json');
+  
+  console.log('🗑️  Uninstalling GitMemory hooks...');
+  
+  let removedHooks = 0;
+  
+  // Remove post-commit hook
+  const postCommitPath = path.join(hooksDir, 'post-commit');
+  if (fs.existsSync(postCommitPath)) {
+    const content = fs.readFileSync(postCommitPath, 'utf8');
+    if (content.includes('# GitMemory hook')) {
+      fs.unlinkSync(postCommitPath);
+      console.log('🗑️  Removed post-commit hook');
+      removedHooks++;
+    } else {
+      console.log('⚠️  post-commit hook exists but is not a GitMemory hook (skipping)');
+    }
+  }
+  
+  // Remove post-merge hook
+  const postMergePath = path.join(hooksDir, 'post-merge');
+  if (fs.existsSync(postMergePath)) {
+    const content = fs.readFileSync(postMergePath, 'utf8');
+    if (content.includes('# GitMemory hook')) {
+      fs.unlinkSync(postMergePath);
+      console.log('🗑️  Removed post-merge hook');
+      removedHooks++;
+    } else {
+      console.log('⚠️  post-merge hook exists but is not a GitMemory hook (skipping)');
+    }
+  }
+  
+  // Update hooks configuration to disabled
+  const hooksConfig = utils.readJsonFile(hooksConfigPath, {});
+  if (hooksConfig.post_commit) {
+    hooksConfig.post_commit.enabled = false;
+  }
+  if (hooksConfig.post_merge) {
+    hooksConfig.post_merge.enabled = false;
+  }
+  utils.writeJsonFile(hooksConfigPath, hooksConfig);
+  
+  if (removedHooks === 0) {
+    console.log('ℹ️  No GitMemory hooks found to remove');
+  } else {
+    console.log(`✅ Removed ${removedHooks} hooks`);
+    console.log('\n📝 Automatic memory updates disabled');
+    console.log('💡 You can still manually update with:');
+    console.log('   • gitmemory record event "..."');
+    console.log('   • gitmemory sync');
+  }
+}
+
+function installHook(hookPath, content, hookName) {
+  // Check if hook already exists
+  if (fs.existsSync(hookPath)) {
+    const existingContent = fs.readFileSync(hookPath, 'utf8');
+    
+    // If it's already our hook, update it
+    if (existingContent.includes('# GitMemory hook')) {
+      fs.writeFileSync(hookPath, content);
+      fs.chmodSync(hookPath, '755');
+      console.log(`🔄 Updated ${hookName} hook`);
+      return;
+    }
+    
+    // If it's a different hook, back it up and replace
+    const backupPath = `${hookPath}.backup-${Date.now()}`;
+    fs.copyFileSync(hookPath, backupPath);
+    console.log(`📥 Backed up existing ${hookName} hook to ${path.basename(backupPath)}`);
+  }
+  
+  // Install new hook
+  fs.writeFileSync(hookPath, content);
+  fs.chmodSync(hookPath, '755');
+  console.log(`✅ Installed ${hookName} hook`);
+}
+
+function createPostCommitHook(command) {
+  return `#!/bin/sh
+# GitMemory hook - Auto-record commit events
+# Generated by gitmemory hooks install
+
+# Check if gitmemory is available
+if ! command -v gitmemory >/dev/null 2>&1; then
+    # Try npx if gitmemory is not globally installed
+    if command -v npx >/dev/null 2>&1; then
+        npx gitmemory record event "Committed: $(git log -1 --pretty=%s)" >/dev/null 2>&1 || true
+    fi
+else
+    ${command} >/dev/null 2>&1 || true
+fi
+
+# Exit successfully regardless of gitmemory result
+exit 0
+`;
+}
+
+function createPostMergeHook(command) {
+  return `#!/bin/sh
+# GitMemory hook - Auto-sync timeline after merge
+# Generated by gitmemory hooks install
+
+# Only run on merge commits (not fast-forward)
+if [ "$1" = "0" ]; then
+    # Check if gitmemory is available
+    if ! command -v gitmemory >/dev/null 2>&1; then
+        # Try npx if gitmemory is not globally installed
+        if command -v npx >/dev/null 2>&1; then
+            npx gitmemory sync >/dev/null 2>&1 || true
+            npx gitmemory record event "Merged branch" >/dev/null 2>&1 || true
+        fi
+    else
+        ${command} >/dev/null 2>&1 || true
+        gitmemory record event "Merged branch" >/dev/null 2>&1 || true
+    fi
+fi
+
+# Exit successfully regardless of gitmemory result
+exit 0
+`;
+}
+
+module.exports = {
+  install,
+  uninstall
+};

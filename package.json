@@ -1,0 +1,42 @@
+{
+  "name": "gitmemory",
+  "version": "0.1.0",
+  "description": "Git-native memory system for AI agents",
+  "bin": {
+    "gitmemory": "./bin/gitmemory.js"
+  },
+  "main": "./src/index.js",
+  "scripts": {
+    "test": "node tests/run.js",
+    "dev": "node bin/gitmemory.js",
+    "lint": "echo 'No linting configured yet'"
+  },
+  "keywords": [
+    "ai",
+    "memory",
+    "git",
+    "context",
+    "agents",
+    "claude",
+    "cursor",
+    "codex",
+    "openai",
+    "anthropic"
+  ],
+  "author": "Aikaara Technologies",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/venkatesh3007/gitmemory.git"
+  },
+  "bugs": {
+    "url": "https://github.com/venkatesh3007/gitmemory/issues"
+  },
+  "homepage": "https://github.com/venkatesh3007/gitmemory#readme"
+}
