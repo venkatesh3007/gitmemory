@@ -1,1 +1,4 @@
 node_modules/
+orchestrator/.env
+orchestrator/node_modules/
+.env
