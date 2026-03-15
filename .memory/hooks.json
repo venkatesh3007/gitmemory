@@ -1,10 +1,10 @@
 {
   "post_commit": {
-    "enabled": false,
+    "enabled": true,
     "command": "gitmemory record event \"Committed: $(git log -1 --pretty=%s)\""
   },
   "post_merge": {
-    "enabled": false,
+    "enabled": true,
     "command": "gitmemory sync"
   }
 }

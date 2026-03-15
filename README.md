@@ -1,428 +1,455 @@
 # 🧠 GitMemory
 
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
-[![npm](https://img.shields.io/badge/npm-gitmemory-red.svg)](https://npmjs.com/package/gitmemory)
+**Git-native memory for AI coding agents.**
 
-**Git-native memory system for AI agents**
+Your AI forgets everything between sessions. GitMemory gives it structured, persistent, version-controlled memory — using nothing but files and git.
 
-GitMemory gives AI agents (Claude Code, Cursor, Codex, OpenClaw, etc.) structured, persistent, git-versioned memory across sessions and projects. No database. No cloud. Just files + conventions.
+[![NPM Version](https://img.shields.io/npm/v/gitmemory)](https://www.npmjs.com/package/gitmemory)
+[![GitHub License](https://img.shields.io/github/license/aikaara/gitmemory)](https://github.com/aikaara/gitmemory/blob/main/LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/aikaara/gitmemory)](https://github.com/aikaara/gitmemory/stargazers)
 
-## The Problem
+---
 
-- 🔄 **AI agents forget everything** between sessions
-- 📄 **Flat files** like CLAUDE.md/MEMORY.md have no structure
-- 🗂️ **Multiple projects** lose context constantly
-- 🤝 **Team handoffs** lose institutional knowledge
-- 🔍 **Context switching** is manual and error-prone
-
-## The Solution
-
-`npx gitmemory init` creates a `.memory/` directory with conventions that any AI agent can read and write to. Git tracks all changes. Memory travels with your code.
-
-## ⚡ Quick Start (30 seconds)
+## 🚀 Quick Start
 
 ```bash
-# In any git repository
 npx gitmemory init
-
-# Record your first project
-npx gitmemory record project "My App" --description "Building an awesome app"
-
-# Set it as active context
-npx gitmemory context set "My App"
-
-# Record some progress
-npx gitmemory record event "Set up initial architecture"
-
-# View your memory
-npx gitmemory timeline
 ```
 
-## 🏗️ How It Works
+That's it. Your repo now has a `.memory/` directory that any AI agent can read and write to.
 
-GitMemory creates a `.memory/` directory in your git repo:
+```bash
+$ npx gitmemory init
+✓ Created .memory/
+✓ Ready. Your AI will remember everything.
+```
+
+## 🤔 The Problem
+
+**Day 15 of your sprint.** Your AI agent doesn't remember what happened on day 1.
+
+- 🤯 **Memory resets every session** — Critical context vanishes
+- 🔄 **Context switching chaos** — 5 projects, zero continuity  
+- 🧠 **Lost institutional knowledge** — Important decisions forgotten
+
+**GitMemory fixes this.**
+
+## ✨ What It Creates
 
 ```
 .memory/
-├── README.md              # "This is managed by GitMemory"
-├── context.json           # Current working context
-├── projects/              # One file per project
-│   └── my-app.md
-├── people/                # People and entities  
-│   └── john-doe.md
-├── decisions/             # Architecture Decision Records
-│   └── 2026-03-15-use-postgresql.md
-├── timeline/              # Daily timeline entries
-│   └── 2026-03-15.md
-└── products/              # Product registry
-    └── index.json
+├── context.json        → What you're working on RIGHT NOW
+├── projects/           → One file per project
+│   ├── my-app.json
+│   └── api-service.json
+├── people/             → Key contacts and stakeholders  
+│   ├── john-doe.json
+│   └── team-leads.json
+├── decisions/          → ADR-style decision records
+│   ├── 001-use-react.json
+│   └── 002-database-choice.json
+├── timeline/           → Auto-generated daily activity
+│   ├── 2026-03-15.json
+│   └── 2026-03-14.json
+└── products/           → Product registry with status
+    ├── web-app.json
+    └── mobile-app.json
 ```
 
-Every file is **human-readable** markdown or JSON. AI agents can understand the structure instantly.
+## 🔧 Commands
 
-## 📚 CLI Reference
-
-### Initialize
+### Initialize Memory
 ```bash
-gitmemory init                    # Create .memory/ in current repo
-gitmemory init --ai claude        # Add Claude-specific instructions
-```
-
-### Context Management
-```bash
-gitmemory context                 # Show current context
-gitmemory context set <project>   # Switch active project
-gitmemory context clear           # Clear context
+gitmemory init
+# Creates .memory/ directory structure
 ```
 
 ### Record Information
 ```bash
-# Projects
-gitmemory record project "My App" --description "Description"
-
-# People
-gitmemory record person "John Doe" --role "Developer" --email "john@example.com"
-
-# Decisions (ADR-style)
-gitmemory record decision "Use PostgreSQL" \
-  --context "Need reliable database" \
-  --decision "PostgreSQL for main database" \
-  --consequences "Better consistency, requires more setup"
-
-# Events (timeline)
-gitmemory record event "Deployed to production"
-
-# Products
-gitmemory record product "My App" --url "https://myapp.com" --status "active"
+gitmemory record project "My App" --description "React SPA with Node.js backend"
+gitmemory record person "John Doe" --role "Tech Lead" --email "john@company.com"
+gitmemory record decision "Use React" --reason "Better component reusability"
 ```
 
-### Query & Search
+### Set Current Context
 ```bash
-gitmemory search "authentication"  # Full-text search across memory
-gitmemory projects                # List all projects
-gitmemory people                  # List all people
-gitmemory products                # List all products
-gitmemory decisions               # List recent decisions
-gitmemory timeline                # Show timeline
+gitmemory context set "My App"
+# Updates context.json with current working project
+```
+
+### Search Memory
+```bash
+gitmemory search "deployment"
+gitmemory search "database" --type decision
+gitmemory search "John" --type person
+```
+
+### Generate Timeline
+```bash
+gitmemory timeline --days 7
+gitmemory timeline --since "2026-03-01"
 ```
 
 ### Git Integration
 ```bash
-gitmemory sync                    # Generate timeline from git log
-gitmemory hooks install           # Auto-record commits
-gitmemory hooks uninstall         # Remove auto-recording
-```
-
-### AI Summarization
-```bash
-gitmemory summarize               # AI summary of recent activity
-gitmemory summarize --days 14     # Last 14 days
-gitmemory summarize --model gpt   # Use GPT instead of Claude
-```
-
-### Export
-```bash
-gitmemory export                  # Export as JSON
-gitmemory export --format markdown # Export as single markdown file
-gitmemory export --output memory.json # Save to file
-```
-
-## 🤖 AI Agent Integration
-
-### Claude Code
-GitMemory works seamlessly with Claude Code. After `init`, Claude automatically understands your project context, decisions, and progress.
-
-```markdown
-# In your prompts:
-"Check my GitMemory for context on this project"
-"Record this decision in GitMemory"
-"What were we working on last week?"
-```
-
-### Cursor
-```bash
-gitmemory init --ai cursor
-```
-Creates `.cursorrules` with GitMemory integration instructions.
-
-### Any Agent
-The `.memory/` directory is self-documenting. Any AI agent can:
-1. Read `context.json` for current focus
-2. Read `projects/<project>.md` for project details
-3. Search memory with `gitmemory search <query>`
-4. Record new information with CLI commands
-
-## 🎯 Key Features
-
-### ✅ **Git-Native**
-- Memory is version controlled alongside code
-- Branch-specific contexts
-- Merge conflicts are handled by git
-- Full history of memory changes
-
-### ✅ **Zero Dependencies**
-- Only requires Node.js 18+ and git
-- No database setup
-- No cloud services
-- Works offline
-
-### ✅ **Agent-Agnostic**
-- Works with Claude, Cursor, Codex, OpenClaw
-- Human-readable format
-- Simple conventions
-- Self-documenting structure
-
-### ✅ **Structured Memory**
-- Projects with status, blockers, next steps
-- People with roles and contact info
-- Architecture Decision Records (ADRs)
-- Daily timeline with git integration
-- Product registry with status tracking
-
-### ✅ **Smart Search**
-- Full-text search across all memory
-- Context-aware results
-- File and line number references
-- Relevance ranking
-
-## 🏢 Enterprise Features
-
-### Team Memory
-```bash
-# Multiple people working on same project
-git pull    # Get latest memory updates
-gitmemory context set "Shared Project"
-gitmemory record person "New Team Member" --role "Designer"
-git commit -am "Added new team member to memory"
-git push    # Share with team
-```
-
-### Knowledge Handoffs
-```bash
-# Leaving team member documents their knowledge
-gitmemory record decision "API Rate Limiting Strategy" \
-  --context "High traffic causing issues" \
-  --decision "Implement Redis-based rate limiting" \
-  --consequences "Reduces server load, adds Redis dependency"
-
-gitmemory record event "Documented rate limiting implementation for handoff"
-```
-
-### Cross-Project Context
-```bash
-# Work on multiple projects
-gitmemory context set "Project A"
-# ... work on Project A ...
-gitmemory context set "Project B" 
-# ... work on Project B ...
-gitmemory search "authentication"  # Finds relevant info across all projects
-```
-
-## 📊 Examples
-
-### Project Memory Structure
-```markdown
-# My Mobile App
-
-## Status
-Active
-
-## Description
-React Native app for task management with offline sync
-
-## Key Decisions
-- 2026-03-15: Use SQLite for local storage
-- 2026-03-14: Implement Redux for state management
-
-## Current Blockers
-- Push notifications not working on iOS
-- Offline sync conflicts with server data
-
-## Next Steps
-- Fix iOS push notification certificates
-- Implement conflict resolution for offline sync
-- Add user authentication flow
-
-## History
-- 2026-03-15: Started offline sync feature
-- 2026-03-10: Project created
-```
-
-### Daily Timeline
-```markdown
-# March 15, 2026
-
-## Events
-- 09:30: Started working on offline sync
-- 11:45: Fixed SQLite schema migration bug
-- 14:20: Deployed v1.2.0 to staging
-- 16:10: Code review session with team
-
-## Commits
-- a1b2c3d Fixed SQLite migration issue
-- e4f5g6h Added offline sync for tasks
-- h7i8j9k Updated user authentication flow
-
-## Files Changed
-- src/database/migrations.js (modified)
-- src/sync/offline.js (added)
-- package.json (modified)
-```
-
-## 🚀 Installation & Setup
-
-### Global Installation
-```bash
-npm install -g gitmemory
-gitmemory init
-```
-
-### One-time Use
-```bash
-npx gitmemory init
-```
-
-### Requirements
-- Node.js 18+
-- Git repository
-- macOS, Linux, or Windows
-
-## 🔧 Advanced Usage
-
-### Git Hooks
-Auto-record commits and merges:
-```bash
 gitmemory hooks install
-# Now every commit is automatically recorded in timeline
+# Installs git hooks for automatic memory updates
 ```
 
-### AI Summarization
-Requires API keys:
-```bash
-export ANTHROPIC_API_KEY="sk-..."
-gitmemory summarize --model claude
+## 🤖 Works With
 
-export OPENAI_API_KEY="sk-..."
-gitmemory summarize --model gpt
-```
+GitMemory is **agent-agnostic**. If it can read files, it works.
 
-### Custom Context
-Edit `.memory/context.json` directly:
+- **Claude Code** — Anthropic's official CLI
+- **Cursor** — AI-powered code editor
+- **GitHub Copilot** — AI pair programmer
+- **Codex** — OpenAI's code model
+- **OpenClaw** — AI development platform
+- **Windsurf** — Codeium's agentic IDE
+- **Any AI agent** that reads files
+
+## 💡 How It Works
+
+### 1. Convention Over Configuration
+GitMemory creates a structured `.memory/` directory using established conventions. No databases, no cloud services — just files your AI can read and write.
+
+### 2. Git-Native Storage
+Everything is stored in plain JSON files that git can version. Your memory evolves with your project and has full history.
+
+### 3. Agent-Agnostic Design
+Any AI agent that can read files can use GitMemory. No special APIs or integrations required.
+
+## 📊 Why Not Just MEMORY.md?
+
+| Feature | MEMORY.md | GitMemory |
+|---------|-----------|-----------|
+| **Structured** | ❌ Flat file | ✅ Convention-driven |
+| **Queryable** | ❌ Manual grep | ✅ Built-in search |
+| **Multi-project** | ❌ Everything mixed | ✅ Project-scoped |
+| **Auto-recording** | ❌ Manual writes | ✅ Git hooks |
+| **Timeline** | ❌ None | ✅ Auto from git log |
+| **Context switching** | ❌ Manual | ✅ One command |
+
+## 📁 The Convention
+
+### `context.json`
+Current working context for your AI:
+
 ```json
 {
-  "active_project": "My App",
-  "active_task": "Implement authentication",
-  "deadline": "2026-03-20",
-  "git_branch": "auth-feature"
+  "currentProject": "my-app",
+  "workingOn": "User authentication system",
+  "priority": "high",
+  "blockers": ["Need API keys from DevOps"],
+  "nextSteps": ["Implement JWT validation", "Add password reset flow"],
+  "lastUpdated": "2026-03-15T10:30:00Z"
 }
 ```
 
-## 📖 Best Practices
+### `projects/`
+One file per project:
 
-### 1. **Record Decisions**
-Document why you chose specific approaches:
-```bash
-gitmemory record decision "Use WebSocket for real-time updates" \
-  --context "Users need instant notifications" \
-  --decision "WebSocket connection for live updates" \
-  --consequences "More complex deployment, better UX"
+```json
+{
+  "name": "My App",
+  "description": "React SPA with Node.js backend",
+  "status": "active",
+  "repository": "https://github.com/company/my-app",
+  "techStack": ["React", "Node.js", "PostgreSQL"],
+  "team": ["john-doe", "jane-smith"],
+  "deployUrl": "https://my-app.company.com",
+  "createdAt": "2026-03-01T00:00:00Z",
+  "lastActive": "2026-03-15T10:30:00Z"
+}
 ```
 
-### 2. **Context Switching**
-Always set context when switching projects:
-```bash
-gitmemory context set "Project Name"
+### `people/`
+Key contacts and stakeholders:
+
+```json
+{
+  "name": "John Doe",
+  "role": "Tech Lead",
+  "email": "john@company.com",
+  "expertise": ["React", "System Design", "DevOps"],
+  "projects": ["my-app", "api-service"],
+  "preferredContact": "Slack",
+  "timezone": "PST"
+}
 ```
 
-### 3. **Regular Timeline Updates**
-Record significant progress:
-```bash
-gitmemory record event "Completed user authentication module"
-gitmemory record event "Fixed critical security vulnerability"
+### `decisions/`
+Architecture Decision Records (ADR):
+
+```json
+{
+  "id": "001",
+  "title": "Use React for Frontend",
+  "status": "accepted",
+  "date": "2026-03-01",
+  "context": "Need to choose frontend framework for new web app",
+  "decision": "Use React with TypeScript",
+  "reasoning": [
+    "Large ecosystem and community support",
+    "Team has existing React expertise",
+    "Good TypeScript integration"
+  ],
+  "consequences": [
+    "Need to handle state management",
+    "Larger bundle size than vanilla JS"
+  ],
+  "tags": ["frontend", "architecture"]
+}
 ```
 
-### 4. **Team Coordination**
-Document people and their roles:
-```bash
-gitmemory record person "Sarah Chen" --role "Product Manager" --email "sarah@company.com"
-gitmemory record person "API Team" --role "External Dependency"
+### `timeline/`
+Auto-generated daily activity:
+
+```json
+{
+  "date": "2026-03-15",
+  "commits": [
+    {
+      "hash": "abc123",
+      "message": "Add user authentication",
+      "author": "John Doe",
+      "time": "10:30:00"
+    }
+  ],
+  "memoryUpdates": [
+    "Updated context: working on auth system",
+    "Recorded decision: use JWT tokens"
+  ],
+  "summary": "Implemented user authentication with JWT tokens"
+}
 ```
 
-### 5. **Product Tracking**
-Track what you're building:
+### `products/`
+Product registry with status:
+
+```json
+{
+  "name": "My App",
+  "type": "web-application",
+  "status": "development",
+  "version": "0.2.0",
+  "repository": "my-app",
+  "deployments": {
+    "staging": "https://staging.my-app.com",
+    "production": "https://my-app.com"
+  },
+  "metrics": {
+    "users": 1250,
+    "uptime": "99.9%",
+    "lastDeployed": "2026-03-14T15:00:00Z"
+  }
+}
+```
+
+## ⚙️ Configuration
+
+Create `.gitmemoryrc.json` in your repo root for custom configuration:
+
+```json
+{
+  "memoryDir": ".memory",
+  "autoCommit": true,
+  "searchIndexes": ["projects", "decisions", "people"],
+  "timelineFormat": "daily",
+  "hooks": {
+    "preCommit": true,
+    "postCommit": true
+  }
+}
+```
+
+## 🔗 Git Hooks Integration
+
+GitMemory can automatically update memory when you commit:
+
 ```bash
-gitmemory record product "Admin Dashboard" --url "https://admin.app.com" --status "active"
-gitmemory record product "Old Mobile App" --status "killed"
+gitmemory hooks install
+```
+
+This installs hooks that:
+- Update timeline with commit information
+- Auto-record project activity
+- Maintain memory consistency
+
+## 📚 API Reference
+
+### CLI Commands
+
+#### `gitmemory init [directory]`
+Initialize memory structure in current directory or specified directory.
+
+**Options:**
+- `--force` — Overwrite existing .memory/ directory
+- `--template <name>` — Use specific template (default, minimal, enterprise)
+
+#### `gitmemory record <type> <name> [options]`
+Record information in memory.
+
+**Types:** `project`, `person`, `decision`, `product`
+
+**Options:**
+- `--description <text>` — Add description
+- `--status <status>` — Set status
+- `--tags <tag1,tag2>` — Add tags
+
+#### `gitmemory context [action]`
+Manage current working context.
+
+**Actions:**
+- `set <project>` — Set current project
+- `get` — Show current context
+- `clear` — Clear context
+
+#### `gitmemory search <query> [options]`
+Search through memory files.
+
+**Options:**
+- `--type <type>` — Limit to specific type
+- `--tags <tag1,tag2>` — Filter by tags
+- `--json` — Output as JSON
+
+#### `gitmemory timeline [options]`
+Generate timeline from git and memory.
+
+**Options:**
+- `--days <n>` — Show last n days
+- `--since <date>` — Show since date
+- `--format <format>` — Output format (json, markdown)
+
+## 🧪 Examples
+
+### Basic Workflow
+```bash
+# Initialize memory
+npx gitmemory init
+
+# Set up a project
+gitmemory record project "E-commerce API" \
+  --description "REST API for online store" \
+  --status "active"
+
+# Set current context
+gitmemory context set "E-commerce API"
+
+# Record a decision
+gitmemory record decision "Use PostgreSQL" \
+  --reason "Better ACID compliance than NoSQL"
+
+# Search for database-related decisions
+gitmemory search "database" --type decision
+
+# Generate weekly timeline
+gitmemory timeline --days 7
+```
+
+### Team Collaboration
+```bash
+# Record team members
+gitmemory record person "Alice Johnson" \
+  --role "Product Manager" \
+  --email "alice@company.com"
+
+gitmemory record person "Bob Smith" \
+  --role "Backend Developer" \
+  --email "bob@company.com"
+
+# Record product information
+gitmemory record product "Mobile App" \
+  --status "planning" \
+  --description "iOS and Android app for e-commerce platform"
+
+# Search for team information
+gitmemory search "Alice" --type person
 ```
 
 ## 🤝 Contributing
 
-We welcome contributions! See our [Contributing Guide](CONTRIBUTING.md) for details.
+We welcome contributions! Here's how to get started:
+
+1. **Fork the repository**
+2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
+3. **Make your changes** and add tests
+4. **Commit your changes**: `git commit -m 'Add amazing feature'`
+5. **Push to the branch**: `git push origin feature/amazing-feature`
+6. **Open a Pull Request**
 
 ### Development Setup
+
 ```bash
-git clone https://github.com/venkatesh3007/gitmemory.git
+# Clone the repository
+git clone https://github.com/aikaara/gitmemory.git
 cd gitmemory
+
+# Install dependencies
 npm install
+
+# Run tests
 npm test
+
+# Build the project
+npm run build
+
+# Test CLI locally
+npm link
+gitmemory --help
 ```
 
-### Run Tests
-```bash
-npm test                    # Run all tests
-node tests/run.js          # Run test suite directly
-```
+### Code Style
 
-## 🐛 Troubleshooting
+- Use TypeScript for all new code
+- Follow ESLint configuration
+- Add JSDoc comments for public APIs
+- Include unit tests for new features
 
-### Common Issues
+## 📋 Roadmap
 
-**"Not in a git repository"**
-```bash
-git init                   # Initialize git first
-gitmemory init            # Then initialize GitMemory
-```
+- [ ] **VS Code Extension** — Native GitMemory support in VS Code
+- [ ] **Memory Visualization** — Web dashboard for exploring memory
+- [ ] **Smart Suggestions** — AI-powered memory recommendations
+- [ ] **Team Memory** — Shared memory across team repositories
+- [ ] **Memory Analytics** — Insights into memory usage patterns
+- [ ] **Plugin System** — Custom memory types and processors
 
-**"GitMemory not initialized"**
-```bash
-gitmemory init            # Run this in the git repo root
-```
+## 🐛 Known Issues
 
-**"Permission denied" on hooks**
-```bash
-chmod +x .git/hooks/*     # Fix hook permissions
-```
+- Windows path handling needs improvement
+- Large repositories may have slow timeline generation
+- Git hooks don't work with some Git GUIs
 
-### Debug Mode
-```bash
-DEBUG=gitmemory gitmemory <command>
-```
+See [Issues](https://github.com/aikaara/gitmemory/issues) for current bug reports and feature requests.
 
-## 📝 License
+## 📖 Related Projects
 
-MIT License - see [LICENSE](LICENSE) file.
+- **[MEMORY.md](https://github.com/openclaw/openclaw)** — Simple flat-file memory approach
+- **[AI Memory Tools](https://github.com/ai-memory)** — Database-driven AI memory
+- **[Git-based Knowledge](https://github.com/git-knowledge)** — Git repository documentation
 
-## 🌟 Why GitMemory?
+## 📄 License
 
-### For Individuals
-- **Never lose context** when switching between projects
-- **Track decisions** and their reasoning over time
-- **Remember conversations** and important people
-- **Measure progress** with automatic timeline generation
+MIT License © 2026 [Aikaara Technologies](https://aikaara.com)
 
-### For Teams
-- **Shared knowledge base** version controlled with code
-- **Onboarding** new team members with full project history
-- **Handoffs** with complete context preservation
-- **Decision auditing** with full rationale and consequences
+See [LICENSE](LICENSE) file for details.
 
-### For AI Agents
-- **Persistent memory** across all sessions
-- **Structured context** that's easy to parse
-- **Human-readable** format for transparency
-- **Git integration** for automatic updates
+## 🏗️ Built By
+
+**GitMemory** is built by [Aikaara Technologies](https://aikaara.com) as part of the AI-Native Book project.
+
+- **Website**: [gitmemory.dev](https://gitmemory.dev)
+- **Documentation**: [docs.gitmemory.dev](https://docs.gitmemory.dev)
+- **Support**: [GitHub Issues](https://github.com/aikaara/gitmemory/issues)
+- **Community**: [Discord](https://discord.gg/aikaara)
 
 ---
 
-**Built by [Aikaara Technologies](https://aikaara.com) • Follow us [@AikaaraTech](https://twitter.com/AikaaraTech)**
+<div align="center">
+
+**⭐ Star GitMemory if it helps your AI remember!**
+
+[🧠 GitMemory](https://gitmemory.dev) · [📚 Docs](https://docs.gitmemory.dev) · [🐛 Issues](https://github.com/aikaara/gitmemory/issues) · [💬 Discord](https://discord.gg/aikaara)
+
+</div>
